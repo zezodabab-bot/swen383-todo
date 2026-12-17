@@ -1,8 +1,8 @@
 # Todo App
 
-A small browser Todo list: add tasks, sort them by name or newest first, mark them complete, and
-delete them. Tasks are kept in the browser's local storage. Plain HTML, CSS and JavaScript, no build
-step.
+A small browser Todo list: add tasks, move them through Open, Doing, and Done, sort them by name
+or newest first, and delete them. Tasks are kept in the browser's local storage. Plain HTML, CSS and
+JavaScript, no build step.
 
 This is the shared codebase for SWEN-383 (Software Design Principles and Patterns) at RIT Kosovo.
 Every student forks this repository in Week 1 and evolves it, week by week, as the course covers
