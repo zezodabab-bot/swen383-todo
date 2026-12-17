@@ -6,6 +6,7 @@ export class TodoService {
     this.storage = storage;
     this.tasks = this.storage.load();
     this.observers = [];
+    this.sortStrategy = null;
   }
 
   addTask(description) {
@@ -39,9 +40,22 @@ export class TodoService {
 
   store(task) {
     this.tasks.push(task);
+    this.applySort();
     this.storage.save(this.tasks);
     this.notify();
     return task.id;
+  }
+
+  setSortStrategy(strategy) {
+    this.sortStrategy = strategy;
+    this.applySort();
+    this.notify();
+  }
+
+  applySort() {
+    if (this.sortStrategy) {
+      this.sortStrategy.sort(this.tasks);
+    }
   }
 
   toggleComplete(id) {
